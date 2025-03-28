@@ -12,4 +12,10 @@ subscriptionRouter.put('/:id', (req, res) => res.send({ body: { title: 'UPDATE s
 
 subscriptionRouter.delete('/:id', (req, res) => res.send({ body: { title: 'DELETE subscription' } }));
 
+subscriptionRouter.get('/user/:id', (req, res) => res.send({ body: { title: 'GET all user subscriptions' } }));
+
+subscriptionRouter.put('/:id/cancel', (req, res) => res.send({ body: { title: 'CANCEL subscriptions' } }));
+
+subscriptionRouter.get('/upcoming-renewals', (req, res) => res.send({ body: { title: 'GET upcoming renewals' } }));
+
 export default subscriptionRouter;
