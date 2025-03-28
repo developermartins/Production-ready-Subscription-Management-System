@@ -1,4 +1,4 @@
-const errorMiddleware = (err, req, res, next) => {
+const errorMiddleware = (err, _req, res, next) => {
   try {
     
     let error = { ...err }
