@@ -33,14 +33,18 @@ export const signUp = async (req, res, next) => {
     await session.commitTransaction();
     session.endSession();
 
+    const data = {
+      token,
+      id: newUsers[0]._id,
+      name: newUsers[0].name,
+      email: newUsers[0].email,
+    };
+
     res.status(201).json({
       success: true,
       message: 'User created successfully',
-      data: {
-        token,
-        user: newUsers[0],
-      }
-    })
+      data,
+    });
 
   } catch (error) {
     await session.abortTransaction();
