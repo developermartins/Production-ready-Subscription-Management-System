@@ -2,7 +2,7 @@ import User from "../models/user.model.js";
 
 export const getUsers = async (_req, res, next) => {
   try {
-    const users = await User.find();
+    const users = await User.find().select('-password');
 
     return res.status(200).json({ success: true, data: users });
   } catch (error) {
