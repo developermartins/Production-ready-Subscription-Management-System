@@ -6,7 +6,7 @@ const subscriptionRouter = Router();
 
 subscriptionRouter.get('/', (req, res) => res.send({ body: { title: 'GET all subscription' } }));
 
-subscriptionRouter.get('/:id', authorize, getUserSubscription);
+subscriptionRouter.get('/:id', (req, res) => res.send({ body: { title: 'GET subscription details' } }));
 
 subscriptionRouter.post('/', authorize, createSubscription);
 
@@ -14,7 +14,7 @@ subscriptionRouter.put('/:id', (req, res) => res.send({ body: { title: 'UPDATE s
 
 subscriptionRouter.delete('/:id', (req, res) => res.send({ body: { title: 'DELETE subscription' } }));
 
-subscriptionRouter.get('/user/:id', (req, res) => res.send({ body: { title: 'GET all user subscriptions' } }));
+subscriptionRouter.get('/user/:id', authorize, getUserSubscription);
 
 subscriptionRouter.put('/:id/cancel', (req, res) => res.send({ body: { title: 'CANCEL subscriptions' } }));
 
