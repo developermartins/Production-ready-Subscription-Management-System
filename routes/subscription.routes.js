@@ -1,3 +1,5 @@
+import { createSubscription } from "../controllers/subscription.controller.js";
+import authorize from "../middlewares/auth.middleware.js";
 import { Router } from "express";
 
 const subscriptionRouter = Router();
@@ -6,7 +8,7 @@ subscriptionRouter.get('/', (req, res) => res.send({ body: { title: 'GET all sub
 
 subscriptionRouter.get('/:id', (req, res) => res.send({ body: { title: 'GET subscription details' } }));
 
-subscriptionRouter.post('/', (req, res) => res.send({ body: { title: 'CREATE new subscription' } }));
+subscriptionRouter.post('/', authorize, createSubscription);
 
 subscriptionRouter.put('/:id', (req, res) => res.send({ body: { title: 'UPDATE subscription' } }));
 
