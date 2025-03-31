@@ -1,0 +1,29 @@
+import User from "../models/user.model.js";
+
+export const getUsers = async (_req, res, next) => {
+  try {
+    const users = await User.find();
+
+    return res.ststus(200).json({ success: true, data: users });
+  } catch (error) {
+    next(error);
+  };
+};
+
+export const getUser = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    const user = await User.findById(id).select('-password');
+
+    if (!user) {
+      const error = new Error('User not found.');
+      error.statusCode = 404;
+      throw error;
+    };
+
+    return res.ststus(200).json({ success: true, data: user });
+  } catch (error) {
+    next(error);
+  };
+};
