@@ -1,9 +1,9 @@
 import { emailTemplates } from './email-template.js'
 import transporter from '../config/nodemailer.js'
-import { EMAIL_ACCOUNT } from '../config/env';
+import { EMAIL_ACCOUNT } from '../config/env.js';
 import dayjs from "dayjs";
 
-export const sendReminder = async ({ to, type, subscription }) => {
+export const sendReminderEmail = async ({ to, type, subscription }) => {
   if (!to || !type) throw new Error('Missing required parameters');
 
   const template = emailTemplates.find((t) => t.label === type);
